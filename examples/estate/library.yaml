@@ -1,0 +1,359 @@
+primitives:
+  # ─── Terrain ───
+  grass:
+    kind: builtin
+    shape: plane
+    size: [20.0, 20.0]
+    color: [0.35, 0.55, 0.25]
+
+  grass_small:
+    kind: builtin
+    shape: plane
+    size: [5.0, 5.0]
+    color: [0.30, 0.50, 0.22]
+
+  soil_plot:
+    kind: builtin
+    shape: plane
+    size: [2.0, 1.2]
+    color: [0.35, 0.22, 0.12]
+
+  soil_wet:
+    kind: builtin
+    shape: plane
+    size: [2.0, 1.2]
+    color: [0.20, 0.12, 0.06]
+
+  path_stone:
+    kind: builtin
+    shape: plane
+    size: [0.9, 0.45]
+    color: [0.62, 0.60, 0.55]
+
+  path_stone_cracked:
+    kind: builtin
+    shape: plane
+    size: [0.9, 0.45]
+    color: [0.45, 0.43, 0.40]
+
+  # ─── Structures ───
+  manor_wall:
+    kind: builtin
+    shape: cube
+    size: [3.0, 1.75, 0.15]
+    color: [0.82, 0.76, 0.65]
+
+  manor_wall_side:
+    kind: builtin
+    shape: cube
+    size: [0.15, 1.75, 4.0]
+    color: [0.82, 0.76, 0.65]
+
+  manor_roof:
+    kind: builtin
+    shape: cone
+    radius: 3.5
+    height: 2.0
+    color: [0.45, 0.20, 0.15]
+
+  manor_roof_flat:
+    kind: builtin
+    shape: cube
+    size: [3.2, 0.1, 4.2]
+    color: [0.40, 0.18, 0.12]
+
+  manor_door:
+    kind: builtin
+    shape: cube
+    size: [0.45, 1.0, 0.06]
+    color: [0.25, 0.15, 0.08]
+
+  manor_window:
+    kind: builtin
+    shape: cube
+    size: [0.35, 0.35, 0.05]
+    color: [0.55, 0.75, 0.85]
+
+  greenhouse_frame:
+    kind: builtin
+    shape: cube
+    size: [2.0, 1.2, 0.08]
+    color: [0.30, 0.22, 0.12]
+
+  greenhouse_frame_thin:
+    kind: builtin
+    shape: cube
+    size: [0.08, 1.2, 2.0]
+    color: [0.30, 0.22, 0.12]
+
+  greenhouse_pane:
+    kind: builtin
+    shape: cube
+    size: [1.9, 1.1, 0.02]
+    color: [0.60, 0.80, 0.65, 0.3]
+
+  greenhouse_roof_pane:
+    kind: builtin
+    shape: cube
+    size: [1.9, 0.02, 2.0]
+    color: [0.60, 0.80, 0.65, 0.3]
+
+  shed_wall:
+    kind: builtin
+    shape: cube
+    size: [1.5, 1.0, 0.1]
+    color: [0.50, 0.35, 0.20]
+
+  shed_wall_side:
+    kind: builtin
+    shape: cube
+    size: [0.1, 1.0, 1.5]
+    color: [0.50, 0.35, 0.20]
+
+  shed_roof:
+    kind: builtin
+    shape: cube
+    size: [1.6, 0.08, 1.6]
+    color: [0.35, 0.20, 0.12]
+
+  # ─── Fences & Gates ───
+  fence_post:
+    kind: builtin
+    shape: cube
+    size: [0.08, 0.6, 0.08]
+    color: [0.45, 0.30, 0.18]
+
+  fence_rail:
+    kind: builtin
+    shape: cube
+    size: [0.9, 0.04, 0.04]
+    color: [0.45, 0.30, 0.18]
+
+  gate_post:
+    kind: builtin
+    shape: cube
+    size: [0.12, 1.0, 0.12]
+    color: [0.35, 0.22, 0.10]
+
+  # ─── Fountain ───
+  fountain_base:
+    kind: builtin
+    shape: cylinder
+    radius: 1.5
+    height: 0.3
+    color: [0.55, 0.53, 0.50]
+
+  fountain_rim:
+    kind: builtin
+    shape: cylinder
+    radius: 1.5
+    height: 0.35
+    color: [0.50, 0.48, 0.45]
+
+  fountain_water:
+    kind: builtin
+    shape: cylinder
+    radius: 1.3
+    height: 0.25
+    color: [0.25, 0.50, 0.70]
+
+  fountain_center:
+    kind: builtin
+    shape: cylinder
+    radius: 0.2
+    height: 0.8
+    color: [0.50, 0.48, 0.45]
+
+  fountain_top_basin:
+    kind: builtin
+    shape: cylinder
+    radius: 0.4
+    height: 0.1
+    color: [0.50, 0.48, 0.45]
+
+  # ─── Plants ───
+  flower_red:
+    kind: builtin
+    shape: sphere
+    radius: 0.12
+    color: [0.85, 0.20, 0.25]
+
+  flower_yellow:
+    kind: builtin
+    shape: sphere
+    radius: 0.12
+    color: [0.90, 0.80, 0.20]
+
+  flower_purple:
+    kind: builtin
+    shape: sphere
+    radius: 0.12
+    color: [0.60, 0.30, 0.75]
+
+  flower_white:
+    kind: builtin
+    shape: sphere
+    radius: 0.12
+    color: [0.92, 0.92, 0.88]
+
+  stem:
+    kind: builtin
+    shape: cylinder
+    radius: 0.015
+    height: 0.3
+    color: [0.25, 0.45, 0.18]
+
+  seedling:
+    kind: builtin
+    shape: cone
+    radius: 0.08
+    height: 0.2
+    color: [0.30, 0.50, 0.20]
+
+  bush:
+    kind: builtin
+    shape: sphere
+    radius: 0.4
+    color: [0.22, 0.40, 0.18]
+
+  bush_small:
+    kind: builtin
+    shape: sphere
+    radius: 0.25
+    color: [0.25, 0.42, 0.20]
+
+  hedge:
+    kind: builtin
+    shape: cube
+    size: [1.0, 0.5, 0.3]
+    color: [0.20, 0.38, 0.16]
+
+  hedge_overgrown:
+    kind: builtin
+    shape: cube
+    size: [1.1, 0.75, 0.45]
+    color: [0.18, 0.35, 0.14]
+
+  hedge_tall:
+    kind: builtin
+    shape: cube
+    size: [1.0, 1.0, 0.3]
+    color: [0.20, 0.38, 0.16]
+
+  tree_trunk:
+    kind: builtin
+    shape: cylinder
+    radius: 0.18
+    height: 1.5
+    color: [0.30, 0.20, 0.10]
+
+  tree_canopy:
+    kind: builtin
+    shape: sphere
+    radius: 0.9
+    color: [0.18, 0.42, 0.15]
+
+  tree_canopy_small:
+    kind: builtin
+    shape: sphere
+    radius: 0.45
+    color: [0.22, 0.45, 0.18]
+
+  sapling_trunk:
+    kind: builtin
+    shape: cylinder
+    radius: 0.05
+    height: 0.6
+    color: [0.30, 0.20, 0.10]
+
+  sapling_canopy:
+    kind: builtin
+    shape: sphere
+    radius: 0.2
+    color: [0.25, 0.48, 0.20]
+
+  # ─── Weeds & Debris ───
+  weed:
+    kind: builtin
+    shape: cone
+    radius: 0.06
+    height: 0.15
+    color: [0.35, 0.38, 0.12]
+
+  weed_tall:
+    kind: builtin
+    shape: cone
+    radius: 0.08
+    height: 0.3
+    color: [0.32, 0.36, 0.10]
+
+  debris_stone:
+    kind: builtin
+    shape: cube
+    size: [0.12, 0.06, 0.12]
+    color: [0.50, 0.48, 0.45]
+
+  debris_plank:
+    kind: builtin
+    shape: cube
+    size: [0.4, 0.03, 0.12]
+    color: [0.40, 0.28, 0.15]
+
+  # ─── Tools & Props ───
+  planter_box:
+    kind: builtin
+    shape: cube
+    size: [0.5, 0.25, 0.3]
+    color: [0.40, 0.28, 0.15]
+
+  planter_soil:
+    kind: builtin
+    shape: cube
+    size: [0.45, 0.04, 0.25]
+    color: [0.25, 0.15, 0.08]
+
+  sundial_base:
+    kind: builtin
+    shape: cylinder
+    radius: 0.25
+    height: 0.6
+    color: [0.50, 0.48, 0.45]
+
+  sundial_top:
+    kind: builtin
+    shape: cube
+    size: [0.3, 0.03, 0.3]
+    color: [0.55, 0.53, 0.50]
+
+  sundial_gnomon:
+    kind: builtin
+    shape: cube
+    size: [0.02, 0.15, 0.02]
+    color: [0.40, 0.40, 0.42]
+
+  pot_clay:
+    kind: builtin
+    shape: cylinder
+    radius: 0.12
+    height: 0.2
+    color: [0.55, 0.35, 0.22]
+
+  pot_small:
+    kind: builtin
+    shape: cylinder
+    radius: 0.08
+    height: 0.12
+    color: [0.55, 0.35, 0.22]
+
+  stone_border:
+    kind: builtin
+    shape: cube
+    size: [0.15, 0.1, 0.15]
+    color: [0.52, 0.50, 0.47]
+
+  stepping_stone:
+    kind: builtin
+    shape: cylinder
+    radius: 0.3
+    height: 0.05
+    color: [0.55, 0.53, 0.50]

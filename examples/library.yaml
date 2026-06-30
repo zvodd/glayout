@@ -1,0 +1,75 @@
+# library.yaml — Primitive definitions for glayout
+# Each primitive is a named mesh with a local AABB.
+# Builtin shapes: cube/box, sphere, cylinder, cone, capsule, plane
+# Mesh primitives: load from external .glb/.gltf files
+
+primitives:
+  # --- Basic shapes ---
+  cube:
+    kind: builtin
+    shape: cube
+    size: [0.5, 0.5, 0.5]         # half-extents → 1×1×1 cube
+
+  big_cube:
+    kind: builtin
+    shape: box
+    size: [1.0, 1.0, 1.0]         # 2×2×2
+
+  floor:
+    kind: builtin
+    shape: plane
+    size: [5.0, 5.0]              # 10×10 plane
+
+  sphere:
+    kind: builtin
+    shape: sphere
+    radius: 0.5
+
+  pillar:
+    kind: builtin
+    shape: cylinder
+    radius: 0.25
+    height: 2.0
+
+  cone:
+    kind: builtin
+    shape: cone
+    radius: 0.3
+    height: 0.8
+
+  capsule:
+    kind: builtin
+    shape: capsule
+    radius: 0.2
+    height: 1.0
+
+  # --- Colored variants ---
+  red_cube:
+    kind: builtin
+    shape: cube
+    size: [0.5, 0.5, 0.5]
+    color: [0.8, 0.1, 0.1]
+
+  green_cube:
+    kind: builtin
+    shape: cube
+    size: [0.5, 0.5, 0.5]
+    color: [0.1, 0.8, 0.1]
+
+  blue_cube:
+    kind: builtin
+    shape: cube
+    size: [0.5, 0.5, 0.5]
+    color: [0.1, 0.1, 0.8]
+
+  # --- Wall piece ---
+  wall:
+    kind: builtin
+    shape: box
+    size: [2.0, 0.1, 1.5]         # 4×0.2×3 wall
+    color: [0.6, 0.6, 0.6]
+
+  # --- Mesh example (uncomment if you have a .glb file) ---
+  # statue:
+  #   kind: mesh
+  #   source: assets/statue.glb

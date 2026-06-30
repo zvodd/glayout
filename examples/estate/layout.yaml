@@ -1,0 +1,433 @@
+name: "Estate Garden — Prototype"
+
+root:
+  # ═══════════════════════════════════════
+  # TERRAIN BASE
+  # ═══════════════════════════════════════
+  - primitive: grass
+    name: main_ground
+    pos: [0, 0, 0]
+    scale: [2.0, 1.0, 2.0]        # 40×40 ground
+
+  # ═══════════════════════════════════════
+  # MANOR HOUSE (North)
+  # ═══════════════════════════════════════
+  - name: manor
+    pos: [0, 0, -14]
+    children:
+      - name: manor_body
+        pos: [0, 1.75, 0]
+        children:
+          - primitive: manor_wall
+            name: manor_front
+            pos: [0, 0, 0]
+          - primitive: manor_wall
+            name: manor_back
+            pos: [0, 0, -4.0]
+          - primitive: manor_wall_side
+            name: manor_left
+            pos: [-3.0, 0, -2.0]
+          - primitive: manor_wall_side
+            name: manor_right
+            pos: [3.0, 0, -2.0]
+          # Windows
+          - primitive: manor_window
+            name: window_l
+            pos: [-1.2, 0.2, 0.02]
+          - primitive: manor_window
+            name: window_r
+            pos: [1.2, 0.2, 0.02]
+          # Door
+          - primitive: manor_door
+            name: front_door
+            pos: [0, -0.75, 0.03]
+      - name: manor_roof_group
+        pos: [0, 3.6, -2.0]
+        children:
+          - primitive: manor_roof_flat
+            name: roof_slab
+            pos: [0, 0, 0]
+
+  # ═══════════════════════════════════════
+  # MANOR APPROACH — cracked path + debris (Zone 1)
+  # ═══════════════════════════════════════
+  - name: approach_path
+    pos: [0, 0.02, -10]
+    children:
+      # Cracked stones (need repair)
+      - primitive: path_stone_cracked
+        name: step_01
+        pos: [0, 0, 0]
+      - primitive: path_stone
+        name: step_02
+        pos: [0, 0, 0.9]
+      - primitive: path_stone_cracked
+        name: step_03
+        pos: [0, 0, 1.8]
+      - primitive: path_stone
+        name: step_04
+        pos: [0, 0, 2.7]
+      - primitive: path_stone_cracked
+        name: step_05
+        pos: [0, 0, 3.6]
+      - primitive: path_stone
+        name: step_06
+        pos: [0, 0, 4.5]
+      # Debris on path (needs sweeping)
+      - primitive: debris_stone
+        name: debris_01
+        pos: [0.3, 0.08, 1.2]
+      - primitive: debris_stone
+        name: debris_02
+        pos: [-0.2, 0.08, 2.5]
+      - primitive: debris_plank
+        name: debris_03
+        pos: [0.4, 0.05, 3.0]
+        rot: [0, 0.8, 0]
+      - primitive: debris_stone
+        name: debris_04
+        pos: [-0.1, 0.08, 4.0]
+
+  # ═══════════════════════════════════════
+  # FRONT GATE (Zone 1 — repair gate)
+  # ═══════════════════════════════════════
+  - name: front_gate
+    pos: [0, 0, 5.5]
+    children:
+      - primitive: gate_post
+        name: gate_post_l
+        pos: [-1.0, 0.5, 0]
+      - primitive: gate_post
+        name: gate_post_r
+        pos: [1.0, 0.5, 0]
+      # Broken gate (leaning)
+      - primitive: fence_rail
+        name: gate_bar_1
+        pos: [-0.5, 0.7, 0]
+        rot: [0, 0, 0.15]
+      - primitive: fence_rail
+        name: gate_bar_2
+        pos: [-0.5, 0.4, 0]
+        rot: [0, 0, -0.1]
+
+  # ═══════════════════════════════════════
+  # PERIMETER FENCE (some broken sections)
+  # ═══════════════════════════════════════
+  - name: fence_east
+    pos: [9.0, 0.3, 0]
+    children:
+      - primitive: fence_post
+        pos: [0, 0, -4.0]
+      - primitive: fence_rail
+        pos: [0, 0.25, -3.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_rail
+        pos: [0, -0.05, -3.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_post
+        pos: [0, 0, -3.0]
+      - primitive: fence_rail
+        pos: [0, 0.25, -2.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_rail
+        pos: [0, -0.05, -2.5]
+        rot: [0, 1.5708, 0]
+      # Missing section here (broken)
+      - primitive: fence_post
+        pos: [0, 0, -1.0]
+      - primitive: fence_rail
+        pos: [0, 0.25, -0.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_rail
+        pos: [0, -0.05, -0.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_post
+        pos: [0, 0, 0.0]
+      - primitive: fence_rail
+        pos: [0, 0.25, 0.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_rail
+        pos: [0, -0.05, 0.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_post
+        pos: [0, 0, 1.0]
+      - primitive: fence_rail
+        pos: [0, 0.25, 1.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_rail
+        pos: [0, -0.05, 1.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_post
+        pos: [0, 0, 2.0]
+      - primitive: fence_rail
+        pos: [0, 0.25, 2.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_rail
+        pos: [0, -0.05, 2.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_post
+        pos: [0, 0, 3.0]
+      - primitive: fence_rail
+        pos: [0, 0.25, 3.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_rail
+        pos: [0, -0.05, 3.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_post
+        pos: [0, 0, 4.0]
+
+  - name: fence_west
+    pos: [-9.0, 0.3, 0]
+    children:
+      - primitive: fence_post
+        pos: [0, 0, -4.0]
+      - primitive: fence_rail
+        pos: [0, 0.25, -3.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_rail
+        pos: [0, -0.05, -3.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_post
+        pos: [0, 0, -3.0]
+      - primitive: fence_rail
+        pos: [0, 0.25, -2.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_rail
+        pos: [0, -0.05, -2.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_post
+        pos: [0, 0, -2.0]
+      - primitive: fence_rail
+        pos: [0, 0.25, -1.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_rail
+        pos: [0, -0.05, -1.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_post
+        pos: [0, 0, -1.0]
+      - primitive: fence_rail
+        pos: [0, 0.25, -0.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_rail
+        pos: [0, -0.05, -0.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_post
+        pos: [0, 0, 0.0]
+      - primitive: fence_rail
+        pos: [0, 0.25, 0.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_rail
+        pos: [0, -0.05, 0.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_post
+        pos: [0, 0, 1.0]
+      - primitive: fence_rail
+        pos: [0, 0.25, 1.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_rail
+        pos: [0, -0.05, 1.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_post
+        pos: [0, 0, 2.0]
+      - primitive: fence_rail
+        pos: [0, 0.25, 2.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_rail
+        pos: [0, -0.05, 2.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_post
+        pos: [0, 0, 3.0]
+      - primitive: fence_rail
+        pos: [0, 0.25, 3.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_rail
+        pos: [0, -0.05, 3.5]
+        rot: [0, 1.5708, 0]
+      - primitive: fence_post
+        pos: [0, 0, 4.0]
+
+  # ═══════════════════════════════════════
+  # FOUNTAIN COURTYARD (Zone 5 — repair)
+  # ═══════════════════════════════════════
+  - name: fountain_area
+    pos: [0, 0, -6]
+    children:
+      # Courtyard stone floor
+      - primitive: path_stone
+        name: courtyard_tile_01
+        pos: [0, 0.01, 0]
+        scale: [3.0, 1.0, 3.0]
+      # Fountain (dry — needs refilling)
+      - name: fountain
+        pos: [0, 0, 0]
+        children:
+          - primitive: fountain_base
+            name: fountain_slab
+            pos: [0, 0.05, 0]
+          - primitive: fountain_rim
+            name: fountain_wall
+            pos: [0, 0.1, 0]
+          - primitive: fountain_center
+            name: fountain_pillar
+            pos: [0, 0.35, 0]
+          - primitive: fountain_top_basin
+            name: top_basin
+            pos: [0, 0.75, 0]
+          # Algae stain where water should be
+          - primitive: soil_plot
+            name: fountain_stain
+            pos: [0, 0.18, 0]
+            scale: [1.0, 1.0, 1.0]
+      # Debris around fountain
+      - primitive: debris_stone
+        name: fountain_debris_1
+        pos: [1.8, 0.08, 0.5]
+      - primitive: debris_stone
+        name: fountain_debris_2
+        pos: [-1.5, 0.08, 1.2]
+      - primitive: debris_plank
+        name: fountain_debris_3
+        pos: [0.8, 0.05, 1.8]
+        rot: [0, 1.2, 0]
+
+  # ═══════════════════════════════════════
+  # FORMAL GARDEN (Zone 2 — till, plant, water)
+  # ═══════════════════════════════════════
+  - name: formal_garden
+    pos: [-5, 0, 1]
+    children:
+      # Stone border around garden
+      - primitive: stone_border
+        name: border_nw
+        pos: [-2.5, 0.05, -1.5]
+      - primitive: stone_border
+        name: border_ne
+        pos: [2.5, 0.05, -1.5]
+      - primitive: stone_border
+        name: border_sw
+        pos: [-2.5, 0.05, 1.5]
+      - primitive: stone_border
+        name: border_se
+        pos: [2.5, 0.05, 1.5]
+
+      # Plot A — untilled (weedy, dry soil)
+      - name: plot_a
+        pos: [-1.5, 0.02, 0]
+        children:
+          - primitive: soil_plot
+            name: soil_a
+          - primitive: weed
+            pos: [-0.8, 0.08, 0.1]
+          - primitive: weed
+            pos: [-0.5, 0.08, -0.2]
+          - primitive: weed_tall
+            pos: [-0.2, 0.15, 0.3]
+          - primitive: weed
+            pos: [0.1, 0.08, -0.1]
+          - primitive: weed_tall
+            pos: [0.4, 0.15, 0.15]
+          - primitive: weed
+            pos: [0.7, 0.08, -0.25]
+          - primitive: weed
+            pos: [1.0, 0.08, 0.1]
+          - primitive: weed_tall
+            pos: [1.3, 0.15, 0.2]
+          - primitive: weed
+            pos: [1.6, 0.08, -0.15]
+
+      # Plot B — tilled, ready for planting
+      - name: plot_b
+        pos: [0, 0.02, 0]
+        children:
+          - primitive: soil_wet
+            name: soil_b
+
+      # Plot C — planted with seedlings (need watering)
+      - name: plot_c
+        pos: [1.5, 0.02, 0]
+        children:
+          - primitive: soil_plot
+            name: soil_c
+          - primitive: seedling
+            pos: [-0.7, 0.1, 0]
+          - primitive: seedling
+            pos: [-0.3, 0.1, 0.3]
+          - primitive: seedling
+            pos: [0.1, 0.1, -0.1]
+          - primitive: seedling
+            pos: [0.5, 0.1, 0.2]
+          - primitive: seedling
+            pos: [0.9, 0.1, -0.2]
+          - primitive: seedling
+            pos: [1.3, 0.1, 0.1]
+
+      # Plot D — planted, watered, flowers blooming
+      - name: plot_d
+        pos: [-1.5, 0.02, 1.5]
+        children:
+          - primitive: soil_wet
+            name: soil_d
+          - primitive: stem
+            pos: [-0.7, 0.15, 0]
+          - primitive: flower_red
+            pos: [-0.7, 0.35, 0]
+          - primitive: stem
+            pos: [-0.3, 0.15, 0.3]
+          - primitive: flower_yellow
+            pos: [-0.3, 0.35, 0.3]
+          - primitive: stem
+            pos: [0.1, 0.15, -0.1]
+          - primitive: flower_purple
+            pos: [0.1, 0.35, -0.1]
+          - primitive: stem
+            pos: [0.5, 0.15, 0.2]
+          - primitive: flower_white
+            pos: [0.5, 0.35, 0.2]
+          - primitive: stem
+            pos: [0.9, 0.15, -0.2]
+          - primitive: flower_red
+            pos: [0.9, 0.35, -0.2]
+          - primitive: stem
+            pos: [1.3, 0.15, 0.1]
+          - primitive: flower_yellow
+            pos: [1.3, 0.35, 0.1]
+
+      # Plot E — overgrown, needs pruning
+      - name: plot_e
+        pos: [0, 0.02, 1.5]
+        children:
+          - primitive: soil_plot
+            name: soil_e
+          - primitive: bush_small
+            pos: [-0.5, 0.25, 0]
+          - primitive: bush_small
+            pos: [0.0, 0.25, 0.3]
+          - primitive: bush_small
+            pos: [0.5, 0.28, -0.1]
+          - primitive: bush_small
+            pos: [1.0, 0.30, 0.2]
+          - primitive: weed_tall
+            pos: [-0.3, 0.15, 0.5]
+          - primitive: weed_tall
+            pos: [0.8, 0.15, -0.3]
+
+      # Plot F — empty, waiting
+      - name: plot_f
+        pos: [1.5, 0.02, 1.5]
+        children:
+          - primitive: soil_plot
+            name: soil_f
+
+      # Decorative bushes at corners
+      - primitive: bush
+        name: garden_bush_1
+        pos: [-2.2, 0.4, -1.2]
+      - primitive: bush
+        name: garden_bush_2
+        pos: [2.2, 0.4, -1.2]
+
+  # ═══════════════════════════════════════
+  # GREENHOUSE (Zone 3 — East side)
+  # ═══════════════════════════════════════
+  - name: greenhouse
+    pos:

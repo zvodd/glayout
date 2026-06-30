@@ -1,0 +1,71 @@
+# layout.yaml — Scene layout for glayout
+# Defines a tree of primitive instances with transforms.
+# Each node can have: name, primitive, pos, rot (Euler XYZ radians), scale, children
+# Group nodes (no primitive) can organise children with shared transforms.
+
+name: "Demo Level"
+
+root:
+  # --- Floor ---
+  - primitive: floor
+    name: ground
+    pos: [0, 0, 0]
+
+  # --- Central pillar with decoration on top ---
+  - primitive: pillar
+    name: central_pillar
+    pos: [0, 1.0, 0]
+    children:
+      - primitive: sphere
+        name: pillar_topper
+        pos: [0, 1.2, 0]
+        scale: [0.6, 0.6, 0.6]
+
+  # --- Corner cubes ---
+  - primitive: red_cube
+    name: corner_ne
+    pos: [3, 0.5, 3]
+
+  - primitive: green_cube
+    name: corner_nw
+    pos: [-3, 0.5, 3]
+
+  - primitive: blue_cube
+    name: corner_se
+    pos: [3, 0.5, -3]
+
+  - primitive: cube
+    name: corner_sw
+    pos: [-3, 0.5, -3]
+
+  # --- Wall group (uses shared group transform) ---
+  - name: walls
+    pos: [0, 1.5, 0]
+    children:
+      - primitive: wall
+        name: wall_north
+        pos: [0, 0, 5]
+
+      - primitive: wall
+        name: wall_south
+        pos: [0, 0, -5]
+
+      - primitive: wall
+        name: wall_east
+        pos: [5, 0, 0]
+        rot: [0, 1.5708, 0]       # 90° rotation
+
+      - primitive: wall
+        name: wall_west
+        pos: [-5, 0, 0]
+        rot: [0, 1.5708, 0]
+
+  # --- Scattered cones ---
+  - primitive: cone
+    name: cone_1
+    pos: [1.5, 0.4, 0]
+
+  - primitive: cone
+    name: cone_2
+    pos: [-1.5, 0.4, 0]
+    scale: [1.5, 1.5, 1.5]
